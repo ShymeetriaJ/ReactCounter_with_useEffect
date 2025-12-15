@@ -1,16 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export function AdvancedCounter() {
     const [count, setCount] = useState<number>(0);
     const [history, setHistory] = useState<string[]>([]);
 
+    useEffect(() => {
+        setHistory(prevHistory => [...prevHistory, count.toString()]);
+    }, [count]);
+
     const countUp = () => {
         setCount(prevCount => prevCount + 1);
-        setHistory(prevHistory => [...prevHistory, '+1']);
     };
+
     const countDown = () => {
         setCount(prevCount => prevCount - 1);
-        setHistory(prevHistory => [...prevHistory, '-1']);
     };
     
     return (
@@ -32,7 +35,7 @@ export function AdvancedCounter() {
                 ))}
                 </ul>
             </div>
-            
+
         </div>
     );
 }
