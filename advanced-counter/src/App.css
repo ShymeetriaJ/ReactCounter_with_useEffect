@@ -1,0 +1,14 @@
+.AdvancedCounter-App {
+   min-height: 100vh;
+  background: linear-gradient(135deg, #e7257c 0%, #764ba2 50%, #06ac90 100%);
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 20px 0 40px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
