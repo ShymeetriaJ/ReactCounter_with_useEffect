@@ -1,11 +1,16 @@
 import React, { useEffect, useState, useRef } from 'react';
 
 export function AdvancedCounter() {
-    const [count, setCount] = useState<number>(0);
+    const [count, setCount] = useState<number>(() => {
+        const savedCount =localStorage.getItem("count");
+        return savedCount ? parseInt(savedCount) : 0;
+    });
+
     const [history, setHistory] = useState<string[]>([]);
     const onFirstRender = useRef(true)
 
     useEffect(() => {
+        localStorage.setItem("count", count.toString());
         if (onFirstRender.current) {
             onFirstRender.current = false;
             return;
@@ -33,7 +38,7 @@ export function AdvancedCounter() {
             </div>
 
             <div className='history'>
-                <h2>History:</h2>
+                <h2>Previous Counts:</h2>
                 <ul>
                 {history.map((item, index) => (
                     <li key={index}>{item}</li>
