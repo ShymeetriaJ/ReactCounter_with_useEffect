@@ -5,10 +5,37 @@
 }
 h1 {
   text-align: center;
-  color: white;
+  color: rgb(5, 0, 0);
   font-size: 3rem;
   font-weight: bold;
   margin: 20px 0 40px 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
   letter-spacing: 2px;
+}
+.count-button {
+  padding: 10px 30px;
+  background: #3b3b3d;
+  color: rgb(40, 113, 4);
+  border: none;
+  border-radius: 5px;
+  gap: 10px;
+  margin-right: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.step-value {
+  padding: 10px 30px;
+  background: #667eea;
+  color: rgb(75, 143, 11);
+  border: none;
+  border-radius: 5px;
+  gap: 10px;
+  margin-right: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  align-content: center;
+  cursor: pointer;
+  transition: background 0.3s;
 }
