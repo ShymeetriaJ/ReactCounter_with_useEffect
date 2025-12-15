@@ -1,10 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 
 export function AdvancedCounter() {
     const [count, setCount] = useState<number>(0);
     const [history, setHistory] = useState<string[]>([]);
+    const onFirstRender = useRef(true)
 
     useEffect(() => {
+        if (onFirstRender.current) {
+            onFirstRender.current = false;
+            return;
+        }
         setHistory(prevHistory => [...prevHistory, count.toString()]);
     }, [count]);
 
@@ -23,8 +28,8 @@ export function AdvancedCounter() {
             <button className='count-button'onClick={countUp}>Count It Up</button>
             <button className='count-button' onClick={() => {
                 setCount(0); setHistory([]);}}>Reset</button>
-            <div>
-            <p className='step-value'>Step Value: 1</p>
+            <div className='step'>
+            <small className='step-value'>Step Value: 1</small>
             </div>
 
             <div className='history'>

@@ -32,10 +32,23 @@ h1 {
   border: none;
   border-radius: 5px;
   gap: 10px;
-  margin-right: 10px;
+  margin-right: 50px;
+  margin-left: 50px;
   font-size: 1rem;
   font-weight: bold;
   align-content: center;
   cursor: pointer;
   transition: background 0.3s;
+}
+.step {
+  padding: 10px 30px;
+  background: #d23805;
+  color: rgb(75, 143, 11);
+  border: none;
+  border-radius: 5px;
+  gap: 10px;
+  margin-right: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  align-content: center;
 }
