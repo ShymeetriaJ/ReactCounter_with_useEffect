@@ -10,18 +10,38 @@ export function AdvancedCounter() {
     const onFirstRender = useRef(true)
 
     useEffect(() => {
-        localStorage.setItem("count", count.toString());
+        let isCancelled = false;
+        
         if (onFirstRender.current) {
             onFirstRender.current = false;
             return;
         }
-        setHistory(prevHistory => [...prevHistory, count.toString()]);
-    }, [count]);
+        if (!isCancelled) {
+            localStorage.setItem("count", count.toString());
+            setHistory(prevHistory => [...prevHistory, count.toString()]);
+        }
+        return () => {
+            isCancelled = true;
+        };
+ }, [count]);
+    
+    useEffect(() => {
+        const operationKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'ArrowUp') {
+                countUp()
+            }
+            if (event.key === 'ArrowDown') {
+                countDown()
+            }
+        }
+        window.addEventListener('keydown', operationKeyDown);
+        return () => {window.removeEventListener('keydown', operationKeyDown);
 
+        };
+    }, []);
     const countUp = () => {
         setCount(prevCount => prevCount + 1);
     };
-
     const countDown = () => {
         setCount(prevCount => prevCount - 1);
     };
