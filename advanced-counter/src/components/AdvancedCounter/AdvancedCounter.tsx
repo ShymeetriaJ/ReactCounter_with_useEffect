@@ -5,6 +5,10 @@ export function AdvancedCounter() {
         const savedCount =localStorage.getItem("count");
         return savedCount ? parseInt(savedCount) : 0;
     });
+    const [step, setStep] = useState<number>(() => {
+        const savedStep = localStorage.getItem("step");
+        return savedStep ? parseInt(savedStep) : 1;
+    });
 
     const [history, setHistory] = useState<string[]>([]);
     const onFirstRender = useRef(true)
@@ -24,7 +28,11 @@ export function AdvancedCounter() {
             isCancelled = true;
         };
  }, [count]);
-    
+
+    useEffect(() => {
+        localStorage.setItem("step", step.toString());
+    }, [step]);
+
     useEffect(() => {
         const operationKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'ArrowUp') {
@@ -34,16 +42,15 @@ export function AdvancedCounter() {
                 countDown()
             }
         }
-        window.addEventListener('keydown', operationKeyDown);
-        return () => {window.removeEventListener('keydown', operationKeyDown);
-
+        document.addEventListener('keydown', operationKeyDown);
+        return () => {document.removeEventListener('keydown', operationKeyDown);
         };
     }, []);
     const countUp = () => {
-        setCount(prevCount => prevCount + 1);
+        setCount(prevCount => prevCount + step);
     };
     const countDown = () => {
-        setCount(prevCount => prevCount - 1);
+        setCount(prevCount => prevCount - step);
     };
     
     return (
@@ -53,15 +60,24 @@ export function AdvancedCounter() {
             <button className='count-button'onClick={countUp}>Count It Up</button>
             <button className='count-button' onClick={() => {
                 setCount(0); setHistory([]);}}>Reset</button>
-            <div className='step'>
-            <small className='step-value'>Step Value: 1</small>
-            </div>
+
+            <p className='step-value'>Step Value: {step}</p>
+            <label className='change-value'>Change Step Value:</label>
+            <input 
+            className='input-step' 
+            type='number' 
+            placeholder='Enter Step Value'
+            value={step} 
+            onChange={(e) => {
+                const newValue = Number(e.target.value);
+                setStep(newValue || 1);}}>
+            </input>
 
             <div className='history'>
-                <h2>Previous Counts:</h2>
+                <h3>Previous Counts:</h3>
                 <ul>
                 {history.map((item, index) => (
-                    <li key={index}>{item}</li>
+                    <li className='the-list' key={index}>{item}</li>
                 ))}
                 </ul>
             </div>

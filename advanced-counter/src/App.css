@@ -1,7 +1,11 @@
 .AdvancedCounter-App {
-   min-height: 100vh;
-  background: linear-gradient(135deg, #e7257c 0%, #764ba2 50%, #06ac90 100%);
+  min-height: 100vh;
+  background: rgb(92, 52, 3);
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 h1 {
   text-align: center;
@@ -14,8 +18,8 @@ h1 {
 }
 .count-button {
   padding: 10px 30px;
-  background: #3b3b3d;
-  color: rgb(40, 113, 4);
+  background: #e55705;
+  color: rgb(92, 52, 3);
   border: none;
   border-radius: 5px;
   gap: 10px;
@@ -27,8 +31,8 @@ h1 {
 }
 .step-value {
   padding: 10px 30px;
-  background: #667eea;
-  color: rgb(75, 143, 11);
+  background: #e55705;
+  color: ffffff;
   border: none;
   border-radius: 5px;
   gap: 10px;
@@ -36,9 +40,7 @@ h1 {
   margin-left: 50px;
   font-size: 1rem;
   font-weight: bold;
-  align-content: center;
-  cursor: pointer;
-  transition: background 0.3s;
+  text-align: center;
 }
 .step {
   padding: 10px 30px;
@@ -51,4 +53,26 @@ h1 {
   font-size: 1rem;
   font-weight: bold;
   align-content: center;
+}
+h3 {
+  text-align: center;
+  color: rgb(5, 0, 0);
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 20px 0 40px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
+.history {
+  text-align: center;
+  margin-top: 30px;
+}
+.input-step {
+ margin-left: 25px;
+}
+label {
+  margin-left: 75px;
+}
+.the-list {
+  margin-left: 110px;
 }
